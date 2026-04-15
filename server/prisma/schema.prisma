@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Meeting {
+  id             String   @id @default(cuid())
+  title          String
+  date           String
+  startTime      String
+  endTime        String
+  status         String
+  locationOrLink String?
+  notes          String?
+  priority       String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([date, startTime])
+}
